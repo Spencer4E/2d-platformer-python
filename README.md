@@ -1,3 +1,3 @@
-run the IRONCLAD.PY file to run \n
+Run the IRONCLAD.PY file to run \n
 
-this achieved an a* for the coursework component of the computer science a-level 
+This achieved an A* for the coursework component of the computer science a-level 
