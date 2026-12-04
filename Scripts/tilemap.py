@@ -6,8 +6,8 @@ AREAS_OF_PLAYER = [(-1,0), (-1,-1), (0,-1), (1,-1), (1,0), (0,0), (-1,1), (0,1),
 TILES_WITH_PHYSICS = {'grass' ,'stone'} # assigns values with this type to have physics + a form of optimisation because its faster to find in a dictionary than a list 
 TRANSITION_TILES = {'door','door/alt'}
 
-STAGE_ORDER = ['INTRO.json','level1.json','Level2.json','map.json','level3.json','BOSS.json']
-ALT_STAGE_ORDER = ['level1-alt.json','level2-alt.json','BOSS.json']
+STAGE_ORDER = ['INTRO.json','level1.json','Level2.json','map.json','level3.json','level4.json','level3-alt.json','BOSS.json']
+ALT_STAGE_ORDER = ['level1-alt.json','level2-alt.json','lastlevel.json','BOSS.json']
 class Tilemap:
     def __init__(self,game, tile_size=16):
         self.tile_size = tile_size
@@ -97,11 +97,19 @@ class Tilemap:
     def powerups(self,pos):
         current_tile = self.tile_player_is_on(pos)
         try:
-            if current_tile['type'] == 'powerups':
-                if current_tile['variant'] == 0: # if the player has collided with the jump powerup type
+            if current_tile['type'] == 'powerups': 
+                if current_tile['variant'] == 0: # if the player has collided with the health powerup type
+                    self.game.player.number_of_heals += 1
+                    self.game.sfx['powerup'].play()
+                
+                if current_tile['variant'] == 1: # if the player has collided with the jump powerup type
                     self.player_has_jump_powerup = True
                     self.game.sfx['powerup'].play()
-
+                
+                if current_tile['variant'] == 2: # if the player has collided with the speed powerup type
+                    self.game.speed_coefficient += 0.3
+                    self.game.sfx['powerup'].play()
+                    
                 tile_location = str(int(pos[0]// self.tile_size)) + ';' + str(int(pos[1]// self.tile_size))
                 if tile_location in self.tilemap:
                     del self.tilemap[tile_location]

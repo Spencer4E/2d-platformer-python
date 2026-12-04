@@ -271,7 +271,7 @@ class Player(PhysicsEntity):
  
     
     def heal(self):
-        if self.number_of_heals > 0:
+        if self.number_of_heals > 0 and (self.health >=0 and (not self.game.won)):
             self.game.sfx['heal'].play()
             self.number_of_heals -= 1
             self.health += 40
@@ -289,7 +289,8 @@ class Player(PhysicsEntity):
 
     def block(self):
         if self.stamina> 0:
-            self.game.sfx['dodge'].play()
+            if self.health >= 0 and  (not self.game.won):
+                self.game.sfx['dodge'].play()
             self.blocking = True
 
     def attack(self):
